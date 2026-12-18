@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitation FamilyBoard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #FAF7F2;
+    color: #2B2420;
+    font-family: 'Figtree', system-ui, sans-serif;
+  }
+  main {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px 24px 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 14px; background: #C96F4A;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-name { font-family: 'Caveat', cursive; font-size: 34px; font-weight: 700; }
+  h1 { font-size: 26px; line-height: 31px; margin: 6px 0 0; }
+  .card {
+    background: #FFFFFF; border: 1px solid #EFE8E0; border-radius: 18px;
+    padding: 16px; font-size: 16px; line-height: 23px;
+  }
+  p { font-size: 16px; line-height: 23px; margin: 0; }
+  .code { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .code span {
+    width: 40px; height: 52px; border-radius: 10px; background: #FFFFFF;
+    border: 1.5px solid #EFE8E0; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 700; color: #A9502C;
+  }
+  .spacer { flex: 1; }
+  .note { font-size: 12.5px; color: #7A6F64; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    </span>
+    <span class="brand-name">FamilyBoard</span>
+  </div>
+
+  <h1>Tu as reçu une invitation pour rejoindre une famille !</h1>
+
+  <div class="card">
+    <b>L’app n’est pas encore sur ce téléphone.</b><br>
+    Demande à la personne qui t’a invitée de l’installer.
+  </div>
+
+  <p id="next">Ensuite, touche à nouveau le lien, ou entre ce code dans l’app :</p>
+  <div class="code" id="code" aria-live="polite"></div>
+
+  <div class="spacer"></div>
+  <div class="note">Cette page ne montre rien de privé sur la famille.</div>
+</main>
+<script>
+  // Le code vient du lien (?code=…). On l'affiche lettre par lettre ;
+  // rien n'est envoyé ailleurs.
+  var raw = new URLSearchParams(location.search).get('code') || '';
+  var code = raw.trim().toUpperCase();
+  var box = document.getElementById('code');
+  if (/^[A-Z0-9]{6,8}$/.test(code)) {
+    box.setAttribute('aria-label', 'Code : ' + code.split('').join(' '));
+    code.split('').forEach(function (ch) {
+      var cell = document.createElement('span');
+      cell.textContent = ch;
+      box.appendChild(cell);
+    });
+  } else {
+    document.getElementById('next').textContent =
+      'Ensuite, touche à nouveau le lien reçu.';
+  }
+</script>
+</body>
+</html>
